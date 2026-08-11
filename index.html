@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>E2E - Daily</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home"><span>E2E</span> - Daily</a>
+      <button class="menu" id="menuBtn">☰</button>
+      <nav id="nav">
+        <a href="#home">Home</a><a href="#days">7 Days</a
+        ><a href="#lesson">Learn</a><a href="#test">100 Test</a
+        ><a href="#files">My Files</a><a href="#books">My Books</a
+        ><a href="#progress">Progress</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" id="home">
+        <div>
+          <p class="eyebrow">YOUR FILES • YOUR ROUTINE • YOUR ENGLISH</p>
+          <h1>One file.<br /><em>Every day.</em></h1>
+          <p class="lead">
+            हर दिन एक real-life English file खोलो, सीखो, फिर Hindi → English
+            test से practice करो.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#days">Start today's lesson</a
+            ><a class="btn ghost" href="#test">Take 100 test</a>
+          </div>
+          <p class="micro">
+            Your lessons are loaded directly from <code>my file/</code>.
+          </p>
+        </div>
+        <div class="hero-panel">
+          <div class="panel-top">
+            <span>METHOD</span><b id="todayLabel">MONDAY</b>
+          </div>
+          <div class="method">
+            <span>Learn</span><i>→</i><span>Recall</span><i>→</i
+            ><span>Write</span><i>→</i><span>Check</span>
+          </div>
+          <div class="circle">
+            <strong id="heroAccuracy">0%</strong><small>accuracy</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="days">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">WEEKLY ROUTINE</p>
+            <h2>Pick today's file.</h2>
+          </div>
+          <p>
+            हर दिन सिर्फ एक primary lesson. बाकी files नीचे Library में
+            available हैं.
+          </p>
+        </div>
+        <div id="dayGrid" class="day-grid"></div>
+      </section>
+
+      <section class="section lesson-section" id="lesson">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">FILE READER</p>
+            <h2 id="lessonTitle">Monday → Office</h2>
+          </div>
+          <div class="reader-actions">
+            <a
+              id="rawLink"
+              class="btn ghost small"
+              target="_blank"
+              rel="noopener"
+              >Open raw .md</a
+            ><button class="btn primary small" id="speakBtn">
+              🔊 Read aloud
+            </button>
+          </div>
+        </div>
+        <div class="file-meta" id="fileMeta"></div>
+        <article class="markdown" id="lessonContent">
+          <div class="loading">Loading…</div>
+        </article>
+      </section>
+
+      <section class="section test-section" id="test">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">PRACTICE</p>
+            <h2>100 Hindi → English sentences.</h2>
+          </div>
+          <p>Answer English में लिखो. Check दबाओ. फिर Next.</p>
+        </div>
+        <div class="test-shell">
+          <div class="test-head">
+            <div>
+              <b id="testCounter">1 / 100</b><span id="testTopic">Office</span>
+            </div>
+            <div class="test-actions">
+              <button class="btn ghost small" id="hintBtn">Hint</button
+              ><button class="btn ghost small" id="checkBtn">Check</button
+              ><button class="btn primary small" id="nextBtn">Next →</button>
+            </div>
+          </div>
+          <div class="bar"><span id="testBar"></span></div>
+          <div class="question-card">
+            <p class="eyebrow">TRANSLATE THIS</p>
+            <h3 id="question"></h3>
+            <p class="hint" id="hint"></p>
+            <textarea
+              id="answer"
+              rows="4"
+              placeholder="Write your English answer…"
+            ></textarea>
+            <div id="feedback" class="feedback"></div>
+            <p class="micro">Ctrl/Cmd + Enter = Check</p>
+          </div>
+          <div id="testGrid" class="test-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="files">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">MY FILES</p>
+            <h2>Your complete course library.</h2>
+          </div>
+          <p>Search करो और कोई भी Markdown lesson सीधे website में खोलो.</p>
+        </div>
+        <div class="search-row">
+          <input
+            id="fileSearch"
+            type="search"
+            placeholder="Search files…"
+          /><span id="fileCount"></span>
+        </div>
+        <div id="fileGrid" class="file-grid"></div>
+      </section>
+
+      <section class="section books-section" id="books">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">MY BOOKS</p>
+            <h2>Your English bookshelf.</h2>
+          </div>
+          <p>अपनी PDF book पर <b>Read book</b> दबाओ और यहीं पढ़ो.</p>
+        </div>
+        <div class="book-grid" id="bookGrid"></div>
+      </section>
+
+      <div class="book-modal" id="bookModal" aria-hidden="true">
+        <div class="book-modal-panel">
+          <div class="book-modal-head">
+            <div>
+              <p class="eyebrow">BOOK READER</p>
+              <h2 id="bookTitle">Book</h2>
+            </div>
+            <div class="book-modal-actions">
+              <a
+                id="bookNewTab"
+                class="btn ghost small"
+                target="_blank"
+                rel="noopener"
+                >Open new tab</a
+              >
+              <button class="btn primary small" id="closeBook">Close ✕</button>
+            </div>
+          </div>
+          <div class="book-reader">
+            <iframe id="bookFrame" title="PDF book reader"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <section class="section" id="progress">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">PROGRESS</p>
+            <h2>Keep your daily streak.</h2>
+          </div>
+          <button class="btn ghost small" id="resetBtn">Reset progress</button>
+        </div>
+        <div class="stats">
+          <div>
+            <span>Files opened</span><strong id="filesOpened">0</strong>
+          </div>
+          <div>
+            <span>Questions answered</span><strong id="answered">0</strong>
+          </div>
+          <div><span>Correct</span><strong id="correct">0</strong></div>
+          <div><span>Accuracy</span><strong id="accuracy">0%</strong></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <strong>E2E - Daily</strong
+      ><span>Learn one file. Practice real English. Repeat tomorrow.</span>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
